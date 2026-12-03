@@ -1,0 +1,76 @@
+<html>
+	<head>
+		<title>Numbers Calculator</title>
+		<style>
+			*{
+				text-align:center;
+				font-size:60px;
+			}
+			body{
+				background-color:pink;
+			}
+		</style>
+	</head>
+	<body>
+		<h1>Numbers Calculator</h1>
+		<form onsubmit="calci()">
+			<label for="n">Enter Integer</label>
+			<input type="number" step="0.01" id="n" placeholder="Enter Integer" />
+			<br/><br/>
+			<input type="submit" value="While Loop" />
+			<input type="submit" value="Do While Loop" />
+			<input type="submit" value="For Loop" />
+		</form>
+		<h2 id="msg"></h2>
+		<script>
+			function calci(){
+				event.preventDefault();
+				let n = document.getElementById("n");
+				let msg = document.getElementById("msg");
+				let action = document.activeElement.value;
+
+				if(n === "")
+				{
+					alert("Number should not be empty");
+					n.focus();
+					msg.textContent = "";
+					return;
+				}
+
+				let num = parseInt(n.value);
+				let ans = "";
+				let sum = 0;
+
+				if(action === "While Loop")
+				{
+					let i=1;
+					while(i<=num)	{
+						sum = sum + i;
+						i=i+1;
+					}
+					let ans = "Total is " + sum.toFixed(2);
+					msg.textContent=ans;
+				}
+				else if(action === "Do While Loop")
+				{
+					let i=1;
+					do{
+						sum = sum + i;
+						i=i+1;
+					}while(i<=num)
+					let ans = "Total is " + sum.toFixed(2);
+					msg.textContent=ans;
+				}
+				else if(action === "For Loop")
+				{
+					let i=1;
+					for(i=1;i<=num;i++){
+						sum = sum + i;
+					}
+					let ans = "Total is " + sum.toFixed(2);
+					msg.textContent=ans;
+				}
+			}
+		</script>
+	</body>
+</html>
